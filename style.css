@@ -1,0 +1,1629 @@
+body {
+    font-family: sans-serif;
+    margin: 0;
+    display: flex;
+    height: 100vh;
+    background-color: #f0f2f5;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px; /* Lebar sidebar diperlebar */
+    background-color: #001f66;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0; /* Padding atas bawah saja */
+    gap: 10px; /* Jarak antar item menu */
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    position: relative; /* Diperlukan untuk Penympanan di bawah */
+}
+
+/* Logo/Header di sidebar */
+.sidebar .sidebar-header {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 0 20px; /* Padding samping agar tulisan tidak terlalu mepet */
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+
+/* Jika Anda ingin menggunakan gambar logo, tambahkan CSS untuk gambar di sini */
+.sidebar .sidebar-header img {
+    max-height: 40px; /* Sesuaikan ukuran gambar logo */
+    width: auto;
+}
+
+.sidebar .sidebar-header i {
+    font-size: 28px;
+}
+
+/* Menu item styling */
+.sidebar .menu-item {
+    background: none;
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 12px 25px; /* Padding untuk area klik yang lebih besar dan indentasi */
+    gap: 15px;
+    cursor: pointer;
+    font-size: 16px;
+    text-align: left;
+    width: 100%;
+    box-sizing: border-box; /* Pastikan padding tidak menambah lebar */
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border-radius: 0; /* Hilangkan border-radius */
+}
+
+.sidebar .menu-item i {
+    font-size: 18px; /* Ukuran ikon */
+    color: #ADD8E6; /* Warna ikon agak terang */
+}
+
+.sidebar .menu-item span {
+    flex-grow: 1; /* Pastikan teks mengambil ruang yang tersedia */
+}
+
+/* Hover effect for menu items */
+.sidebar .menu-item:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* Latar belakang sedikit transparan saat hover */
+    color: #fff;
+}
+
+/* Active menu item styling */
+.sidebar .menu-item.active {
+    background-color: #4A4A7A; /* Warna latar belakang untuk item aktif */
+    color: white;
+    border-left: 5px solid #00BFFF; /* Garis biru di kiri untuk item aktif */
+    padding-left: 20px; /* Sesuaikan padding karena ada garis di kiri */
+}
+
+.sidebar .menu-item.active i {
+    color: white; /* Warna ikon putih saat aktif */
+}
+
+/* Bottom section (Penyimpanan) */
+.sidebar .bottom-section {
+    margin-top: auto; /* Dorong ke paling bawah */
+    padding: 20px 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Garis pemisah */
+}
+
+.sidebar .storage-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    font-size: 16px;
+    margin-bottom: 10px; /* Jarak antara teks 'Penyimpanan' dan progress bar */
+}
+
+.sidebar .storage-info i {
+    font-size: 22px;
+    color: #ADD8E6; /* Warna ikon penyimpanan */
+}
+
+/* Progress Bar Styling */
+.progress-bar-container {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    height: 10px; /* Tinggi progress bar */
+    overflow: hidden; /* Penting untuk radius */
+    margin-bottom: 8px; /* Jarak antara bar dan teks persentase */
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: #00BFFF; /* Warna biru cerah */
+    border-radius: 10px;
+    text-align: center;
+    color: white;
+    font-size: 10px;
+    transition: width 0.5s ease-in-out;
+    display: flex; /* Untuk menempatkan teks di tengah jika ada */
+    align-items: center;
+    justify-content: center;
+}
+
+.storage-text {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8); /* Warna teks untuk informasi penyimpanan */
+    text-align: left; /* Teks rata kiri */
+}
+
+
+.content {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* Styles for Header (Search Bar & Profile) */
+.header-main {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* Tetap flex-end untuk menempel di kanan container content */
+    padding: 15px 0;
+    margin-bottom: 20px;
+    gap: 20px; /* Jarak antara search bar dan profil */
+    background-color: #f0f2f5;
+    width: 100%; /* Penting: Pastikan header mengisi lebar penuh content agar justify-content bekerja */
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: #e0e0e0;
+    border-radius: 25px;
+    padding: 10px 20px;
+    flex-grow: 1;
+    max-width: 600px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-right: auto; /* Ini akan mendorong elemen berikutnya (profil) ke paling kanan */
+}
+
+.search-bar i {
+    color: #777;
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+.search-bar input[type="text"] {
+    border: none;
+    background: none;
+    outline: none;
+    flex-grow: 1;
+    font-size: 16px;
+    color: #333;
+    padding: 0;
+}
+
+.search-bar input[type="text"]::placeholder {
+    color: #999;
+}
+
+/* Ikon filter (jika Anda ingin membuatnya interaktif nanti) */
+.search-bar i.fa-filter {
+    margin-left: 10px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+.search-bar i.fa-filter:hover {
+    color: #333;
+}
+
+.profile-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #cccccc; /* Warna abu-abu lingkaran */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #555;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+.profile-icon:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ====== CSS TABEL & TOMBOL ===== */
+
+h2 {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+form {
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    display: none; /* Hide the old form */
+}
+
+form label {
+    font-weight: bold;
+    color: #555;
+}
+
+form input[type="file"] {
+    border: 1px solid #ccc;
+    padding: 8px;
+    flex-grow: 1;
+}
+
+form button[type="submit"] {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+form button[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+.table-container {
+    background-color: #fff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 20px;
+    position: relative; /* Ensure it respects z-index if needed later */
+    z-index: 1; /* Default z-index for content, lower than dropdowns */
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    margin-top: 0;
+    border: none;
+}
+
+thead tr {
+    background-color: #f8f8f8;
+    color: #333;
+    box-shadow: none;
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    border-radius: 10px 10px 0 0;
+}
+
+th {
+    /* Mengurangi padding untuk mengecilkan tinggi header kolom */
+    padding: 10px 20px; /* Sebelumnya 15px */
+    text-align: left;
+    font-weight: 600;
+    border: none;
+    font-size: 14px;
+    color: #555;
+    text-transform: uppercase;
+    line-height: 1.2; /* Menyesuaikan line-height agar teks tetap rapi */
+}
+
+/* Fixed width for the checkbox column */
+th:first-child, td:first-child {
+    width: 40px;
+    text-align: center;
+}
+
+/* Fixed width for the "No" column */
+th:nth-child(2), td:nth-child(2) {
+    width: 50px;
+    text-align: center;
+}
+
+tbody {
+    display: block;
+    max-height: calc(100vh - 300px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+tbody tr {
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+tbody tr:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+tbody tr:nth-child(odd),
+tbody tr:nth-child(even) {
+    background-color: #ffffff;
+}
+
+td {
+    /* Mengurangi padding untuk mengecilkan tinggi baris data */
+    padding: 8px 20px; /* Sebelumnya 12px */
+    text-align: left;
+    vertical-align: middle;
+    border: none;
+    font-size: 14px;
+    color: #444;
+    line-height: 1.2; /* Menyesuaikan line-height agar teks tetap rapi */
+}
+
+tbody tr td:first-child {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+tbody tr td:last-child {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+/* Checkbox styling */
+td input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    outline: none;
+    cursor: pointer;
+    position: relative;
+    vertical-align: middle;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+td input[type="checkbox"]:checked {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+td input[type="checkbox"]:checked::after {
+    content: '\2713';
+    display: block;
+    color: white;
+    font-size: 14px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.btn-view,
+.btn-delete,
+.btn-edit,
+.btn-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: none;
+    color: #777;
+    text-decoration: none;
+    border-radius: 50%;
+    font-size: 16px;
+    transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    box-shadow: none;
+    margin-right: 5px;
+    background-color: transparent;
+}
+
+/* Specific hover effects for action buttons to match image style (subtle) */
+.btn-view:hover {
+    background-color: rgba(77, 255, 77, 0.2);
+    color: #28a745;
+    transform: translateY(-1px);
+}
+
+.btn-download:hover {
+    background-color: rgba(160, 217, 255, 0.2);
+    color: #007bff;
+    transform: translateY(-1px);
+}
+
+.btn-delete:hover {
+    background-color: rgba(255, 77, 77, 0.2);
+    color: #dc3545;
+    transform: translateY(-1px);
+}
+
+.btn-edit:hover {
+    background-color: rgba(255, 184, 77, 0.2);
+    color: #ff8c00;
+    transform: translateY(-1px);
+}
+
+td:last-child {
+    text-align: left;
+}
+
+td.nama-file {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    box-sizing: border-box;
+    font-weight: 500;
+}
+
+/* Add styling for file name with profile-like icon */
+.file-name-cell-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.file-type-icon {
+    font-size: 20px;
+    color: #888;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* Specific file type icon colors (matching previous logic) */
+.file-type-icon.pdf { color: #dc3545; }
+.file-type-icon.doc, .file-type-icon.docx { color: #007bff; }
+.file-type-icon.xls, .file-type-icon.xlsx { color: #28a745; }
+.file-type-icon.ppt, .file-type-icon.pptx { color: #ff8c00; }
+.file-type-icon.jpg, .file-type-icon.jpeg, .file-type-icon.png, .file-type-icon.gif { color: #6f42c1; }
+.file-type-icon.zip, .file-type-icon.rar { color: #6c757d; }
+.file-type-icon.txt { color: #17a2b8; }
+.file-type-icon.exe { color: #5a2e9d; }
+.file-type-icon.apk { color: #a4c639; }
+.file-type-icon.sql, .file-type-icon.js, .file-type-icon.html, .file-type-icon.css { color: #f29111; } /* Warna ikon untuk kode */
+.file-type-icon.mp4, .file-type-icon.avi, .file-type-icon.mov, .file-type-icon.wmv, .file-type-icon.flv, .file-type-icon.mkv, .file-type-icon.video { color: #e62057; }
+.file-type-icon.audio { color: #ff5722; } /* Warna ikon untuk audio */
+.file-type-icon.default { color: #555; }
+
+
+/* Styles for Status Column (if applicable) */
+.status-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    text-transform: uppercase;
+}
+
+/* Example status colors - adapt to your data */
+.status-badge.pending { background-color: #ffc107; color: #333; }
+.status-badge.completed { background-color: #28a745; }
+.status-badge.refunded { background-color: #dc3545; }
+
+/* --- POPUP UPLOAD --- */
+.upload-popup-overlay, .edit-popup-overlay, .delete-popup-overlay, .download-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.upload-popup-overlay.show, .edit-popup-overlay.show, .delete-popup-overlay.show, .download-popup-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.upload-popup-content, .edit-popup-content, .delete-popup-content, .download-popup-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 750px;
+    position: relative;
+    display: flex;
+    gap: 30px;
+    flex-direction: row;
+}
+
+/* Modifikasi untuk pop-up edit */
+.edit-popup-content {
+    max-width: 500px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+    border-radius: 15px;
+    background-color: #fff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Styles for Delete Popup */
+.delete-popup-content {
+    max-width: 500px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+    border-radius: 15px;
+    background-color: #fff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.delete-popup-content p {
+    font-size: 24px;
+    font-weight: normal;
+    color: #333;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.delete-popup-content p strong {
+    font-weight: bold;
+}
+
+.delete-action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.delete-action-buttons button {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.delete-action-buttons .confirm-delete {
+    background-color: #28a745;
+    color: white;
+}
+
+.delete-action-buttons .confirm-delete:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+.delete-action-buttons .cancel-delete {
+    background-color: #dc3545;
+    color: white;
+}
+
+.delete-action-buttons .cancel-delete:hover {
+    background-color: #c82333;
+    transform: translateY(-2px);
+}
+
+
+.close-popup {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #888;
+    transition: color 0.2s ease;
+    z-index: 10;
+}
+
+.close-popup:hover {
+    color: #333;
+}
+
+/* Bagian Kiri (Drop Area & Browse) */
+.upload-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.drop-area {
+    border: 2px dashed #ADD8E6;
+    border-radius: 10px;
+    padding: 40px 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.drop-area.highlight {
+    background-color: #e0f2f7;
+    border-color: #6aaee6;
+}
+
+.drop-area p {
+    margin: 0;
+    font-size: 16px;
+    color: #555;
+}
+
+.drop-area .icon {
+    font-size: 50px;
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+.browse-button {
+    background-color: #007bff;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 17px;
+    transition: background-color 0.3s ease;
+    margin-top: 15px;
+}
+
+.browse-button:hover {
+    background-color: #0056b3;
+}
+
+/* Bagian Kanan (Uploaded Files List) */
+.upload-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-right: 10px;
+}
+
+.upload-right h3 {
+    margin-top: 0;
+    color: #333;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.file-list-container {
+    flex-grow: 1;
+    max-height: 350px;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 15px;
+    background-color: #fcfcfc;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.file-item:last-child {
+    border-bottom: none;
+}
+
+.file-item .file-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.file-item .file-icon {
+    font-size: 22px;
+    color: #555;
+    min-width: 22px;
+    text-align: center;
+}
+
+/* Specific icons for file types (using Font Awesome classes) */
+.file-icon.pdf::before { content: "\f1c1"; font-family: "Font Awesome 6 Free"; font-weight: 900; color: #dc3545; }
+.file-icon.doc::before, .file-icon.docx::before { content: "\f1c2"; font-family: "Font Awesome 6 Free"; font-weight: 900; color: #007bff; }
+.file-icon.xls::before, .file-icon.xlsx::before { content: "\f1c3"; font-family: "Font Awesome 6 Free"; font-weight: 900; color: #28a745; }
+.file-icon.ppt::before, .file-icon.pptx::before { content: "\f1c4"; font-family: "Font Awesome 6 Free"; font-weight: 900; color: #ff8c00; }
+.file-icon.jpg::before, .file-icon.jpeg::before, .file-icon.png::before, .file-icon.gif::before { content: "\f1c5"; font-family: "Font Awesome 6 Free"; font-weight: 900; color: #6f42c1; }
+.file-icon.zip::before, .file-icon.rar::before { content: "\f1c6"; font-family: "Font Awesome 6 Free"; font-weight: 900; color: #6c757d; }
+.file-icon.txt::before { content: "\f1c8"; font-family: "Font Awesome 6 Free"; font-weight: 900; color: #17a2b8; }
+.file-icon.exe::before { content: "\f17a"; font-family: "Font Awesome 6 Brands"; font-weight: 400; color: #5a2e9d; }
+.file-icon.apk::before { content: "\f17b"; font-family: "Font Awesome 6 Brands"; font-weight: 400; color: #a4c639; }
+.file-icon.sql::before, .file-icon.js::before, .file-icon.html::before, .file-icon.css::before { content: "\f109"; font-family: "Font Awesome 6 Free"; font-weight: 900; color: #f29111; } /* Icons for code files */
+
+/* Icons for video files */
+.file-icon.mp4::before,
+.file-icon.avi::before,
+.file-icon.mov::before,
+.file-icon.wmv::before,
+.file-icon.flv::before,
+.file-icon.mkv::before,
+.file-icon.video::before {
+    content: "\f1c8";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    color: #e62057;
+}
+
+/* Icons for audio files (new) */
+.file-icon.mp3::before,
+.file-icon.wav::before,
+.file-icon.flac::before,
+.file-icon.audio::before {
+    content: "\f1c7"; /* Icon for audio file */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    color: #ff5722; /* Audio color */
+}
+
+.file-icon.default::before { content: "\f15b"; font-family: "Font Awesome 6 Free"; font-weight: 900; color: #555; }
+
+
+.file-item .file-name {
+    font-size: 15px;
+    color: #333;
+    flex-grow: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.file-item .remove-file {
+    background: none;
+    border: none;
+    color: #dc3545;
+    font-size: 20px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    margin-left: 10px;
+}
+
+.file-item .remove-file:hover {
+    color: #c82333;
+}
+
+.upload-action-buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.upload-action-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.upload-action-buttons .cancel-upload {
+    background-color: #6c757d;
+    color: white;
+}
+
+.upload-action-buttons .cancel-upload:hover {
+    background-color: #5a6268;
+}
+
+.upload-action-buttons .confirm-upload {
+    background-color: #28a745;
+    color: white;
+}
+
+.upload-action-buttons .confirm-upload:hover {
+    background-color: #218838;
+}
+
+/* Styles for Edit Popup */
+.edit-popup-content h2 {
+    margin-top: 0;
+    color: #333;
+    font-size: 28px;
+    margin-bottom: 40px;
+    font-weight: bold;
+}
+
+/* Kontainer untuk label dan input agar sejajar */
+.edit-input-group {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 350px;
+    margin-bottom: 30px;
+}
+
+.edit-input-group label {
+    white-space: nowrap;
+    font-weight: normal;
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 0;
+}
+
+.edit-input-group input[type="text"] {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: 1px solid #000;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.edit-input-group input[type="text"]:focus {
+    border-color: #007bff;
+}
+
+/* Tombol konfirmasi edit (sebelumnya "Jenis File") */
+.edit-action-buttons {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    max-width: 350px;
+}
+
+.edit-action-buttons button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+    box-shadow: none;
+    font-weight: bold;
+}
+
+.edit-action-buttons .cancel-edit {
+    display: none;
+}
+
+.edit-action-buttons .confirm-edit {
+    background-color: #007bff;
+    color: white;
+    width: 100%;
+}
+
+.edit-action-buttons .confirm-edit:hover {
+    background-color: #0056b3;
+}
+
+/* Styles for Download Popup */
+.download-popup-content {
+    max-width: 600px;
+    flex-direction: column;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    border: 1px solid #e0e0e0;
+    gap: 25px;
+}
+
+.download-popup-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.download-popup-header i {
+    font-size: 40px;
+    color: #007bff;
+}
+
+.download-popup-header h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+}
+
+.download-info-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.download-info-group label {
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.download-info-group input[type="text"] {
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #f8f8f8;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.download-info-group input[type="text"]:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    background-color: #fff;
+}
+
+.download-info-group .info-text {
+    padding: 12px 15px;
+    background-color: #e9ecef;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 16px;
+    color: #495057;
+    width: 100%;
+    box-sizing: border-box;
+    word-break: break-all;
+}
+
+.download-options {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 15px;
+    color: #666;
+}
+
+.download-options input[type="checkbox"] {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.download-action-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.download-action-buttons button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.download-action-buttons .cancel-download {
+    background-color: #6c757d;
+    color: white;
+}
+
+.download-action-buttons .cancel-download:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.download-action-buttons .start-download {
+    background-color: #007bff;
+    color: white;
+}
+
+.download-action-buttons .start-download:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* NEW FILTER BUTTONS AND POPUP STYLES */
+.filter-buttons-container {
+    display: flex;
+    justify-content: flex-start;
+    gap: 15px;
+    margin-bottom: 20px; /* Tambahkan z-index pada container jika perlu untuk konteks stacking */
+    position: relative; /* Penting untuk z-index di children */
+    z-index: 2; /* Lebih tinggi dari tabel */
+}
+
+.filter-button {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: all 0.2s ease;
+    position: relative; /* For dropdown positioning */
+    z-index: 3; /* Pastikan tombol filter lebih tinggi dari elemen lain yang tidak terkait dropdown */
+}
+
+.filter-button:hover {
+    background-color: #f5f5f5;
+    border-color: #ccc;
+    transform: translateY(-1px);
+}
+
+.filter-button i {
+    color: #007bff;
+    font-size: 18px;
+}
+
+.filter-dropdown {
+    position: absolute;
+    top: 100%; /* Position below the button */
+    left: 0;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    z-index: 1001; /* INI YANG UTAMA: Pastikan ini lebih tinggi dari z-index elemen tabel/lainnya */
+    min-width: 180px;
+    padding: 10px 0;
+    display: none; /* Hidden by default */
+    margin-top: 10px; /* Jarak dari tombol filter */
+}
+
+.filter-dropdown.show {
+    display: block;
+}
+
+.filter-dropdown-item {
+    padding: 10px 20px;
+    cursor: pointer;
+    color: #555;
+    font-size: 15px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-dropdown-item:hover {
+    background-color: #f0f8ff;
+    color: #007bff;
+}
+
+.filter-dropdown-item.active {
+    background-color: #e0f2ff;
+    color: #007bff;
+    font-weight: bold;
+}
+
+.filter-button.delete-selected {
+    color: #dc3545;
+}
+
+.filter-button.delete-selected:hover {
+    background-color: #ffeaea;
+    border-color: #dc3545;
+    transform: translateY(-1px);
+}
+
+.filter-button.delete-selected i {
+    color: #dc3545;
+}
+
+/* --- START: CSS untuk File Manager (file_manager.php) --- */
+
+/* Tambahan untuk tombol aksi di file_manager.php agar mirip filter-button */
+.file-manager-actions .filter-button {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: all 0.2s ease;
+    position: relative;
+    z-index: 3;
+    margin-left: 10px; /* Jarak antar tombol aksi */
+}
+
+.file-manager-actions .filter-button:hover {
+    background-color: #f5f5f5;
+    border-color: #ccc;
+    transform: translateY(-1px);
+}
+
+.file-manager-actions .filter-button i {
+    color: #007bff; /* Warna ikon default */
+    font-size: 18px;
+}
+
+/* Warna spesifik untuk tombol Buat Folder Baru */
+.file-manager-actions .create-folder-button i {
+    color: #28a745; /* Hijau */
+}
+
+/* Warna spesifik untuk tombol Unggah File */
+.file-manager-actions .upload-file-button i {
+    color: #007bff; /* Biru */
+}
+
+
+/* Menggunakan kelas baru untuk header kontrol di file_manager.php */
+.file-manager-header-controls {
+    display: flex;
+    flex-wrap: wrap; /* Izinkan wrap pada layar kecil */
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    background-color: #ffffff;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.file-manager-header-controls h2 {
+    margin: 0;
+    font-size: 22px;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.file-manager-header-controls h2 i {
+    color: #007bff;
+}
+
+.file-manager-header-controls .breadcrumb {
+    font-size: 14px;
+    color: #777;
+    margin-top: 5px;
+    flex-basis: 100%; /* Ambil lebar penuh */
+    order: 2; /* Posisikan di bawah judul */
+    margin-top: 10px;
+}
+
+.file-manager-header-controls .breadcrumb a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.file-manager-header-controls .breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.file-manager-header-controls .breadcrumb i {
+    margin-right: 5px;
+    color: #555;
+}
+
+/* Container untuk tombol aksi di file manager */
+.file-manager-actions {
+    display: flex;
+    gap: 10px; /* Jarak antar tombol */
+    order: 1; /* Posisikan di samping judul */
+}
+
+/* Penyesuaian untuk tampilan folder di tabel */
+.file-type-icon.folder {
+    color: #ffc107; /* Warna ikon folder (kuning) */
+}
+
+/* --- Styles Spesifik untuk Tabel di file_manager.php (Diletakkan di Akhir style.css) --- */
+
+/* Ini akan menargetkan kontainer tabel yang ada di file_manager.php saja */
+.file-manager-table-container {
+    background-color: #fff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 20px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 16px; /* Jarak bawah tabel agar tidak terlalu ke bawah */
+}
+
+.file-manager-table-container table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0; /* Hilangkan jarak antar baris untuk tampilan compact */
+    margin-top: 0;
+    border: none;
+    table-layout: fixed; /* PENTING: Ini membuat lebar kolom tetap */
+}
+
+.file-manager-table-container thead tr {
+    background-color: #f8f8f8;
+    color: #333;
+    box-shadow: none;
+    display: table; /* Penting untuk table-layout: fixed */
+    width: 100%;
+    table-layout: fixed; /* Penting untuk table-layout: fixed */
+    border-radius: 10px 10px 0 0;
+}
+
+.file-manager-table-container tbody {
+    display: block; /* Penting untuk scrollable body */
+    max-height: calc(100vh - 300px); /* Sesuaikan tinggi scrollable area */
+    overflow-y: auto;
+    overflow-x: hidden; /* Sembunyikan scrollbar horizontal */
+    width: 100%;
+}
+
+/* Scrollbar khusus untuk tabel di File Manager */
+.file-manager-table-container tbody::-webkit-scrollbar {
+    width: 8px; /* Lebar scrollbar */
+    height: 8px; /* Tinggi scrollbar untuk horizontal (jika ada) */
+}
+
+.file-manager-table-container tbody::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.file-manager-table-container tbody::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+.file-manager-table-container tbody::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+
+.file-manager-table-container tbody tr {
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: table; /* Penting untuk table-layout: fixed */
+    width: 100%;
+    table-layout: fixed; /* Penting untuk table-layout: fixed */
+    border-radius: 8px;
+    margin-bottom: 4px; /* Jarak antar baris diperkecil */
+}
+
+.file-manager-table-container tbody tr:hover {
+    transform: translateY(-1px); /* Efek hover lebih halus */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Atur lebar kolom secara eksplisit untuk file_manager.php */
+.file-manager-table-container table thead th:nth-child(1), /* Kolom 'Nama' */
+.file-manager-table-container table tbody td:nth-child(1) {
+    width: 35%; /* Lebar relatif untuk nama file/folder */
+    min-width: 250px; /* Lebar minimum untuk kolom 'Nama' */
+    text-align: left;
+    padding: 8px 15px; /* Padding lebih kecil */
+    height: 40px; /* Tinggi tetap untuk header dan baris */
+    vertical-align: middle;
+}
+
+.file-manager-table-container table thead th:nth-child(2), /* Kolom 'Jenis' */
+.file-manager-table-container table tbody td:nth-child(2) {
+    width: 15%; /* Lebar tetap */
+    min-width: 100px;
+    text-align: center;
+    padding: 8px 15px; /* Padding lebih kecil */
+    height: 40px; /* Tinggi tetap untuk header dan baris */
+    vertical-align: middle;
+}
+
+.file-manager-table-container table thead th:nth-child(3), /* Kolom 'Ukuran' */
+.file-manager-table-container table tbody td:nth-child(3) {
+    width: 15%; /* Lebar tetap */
+    min-width: 100px;
+    text-align: right; /* Ukuran biasanya rata kanan */
+    padding: 8px 15px; /* Padding lebih kecil */
+    height: 40px; /* Tinggi tetap untuk header dan baris */
+    vertical-align: middle;
+}
+
+.file-manager-table-container table thead th:nth-child(4), /* Kolom 'Terakhir Dimodifikasi' */
+.file-manager-table-container table tbody td:nth-child(4) {
+    width: 20%; /* Lebar tetap untuk tanggal dan waktu */
+    min-width: 160px;
+    text-align: center;
+    padding: 8px 15px; /* Padding lebih kecil */
+    height: 40px; /* Tinggi tetap untuk header dan baris */
+    vertical-align: middle;
+}
+
+.file-manager-table-container table thead th:nth-child(5), /* Kolom 'Aksi' */
+.file-manager-table-container table tbody td:nth-child(5) {
+    width: 15%; /* Lebar tetap untuk tombol aksi */
+    min-width: 120px;
+    text-align: center;
+    padding: 8px 15px; /* Padding lebih kecil */
+    height: 40px; /* Tinggi tetap untuk header dan baris */
+    vertical-align: middle;
+}
+
+/* Pastikan nama file/folder itu sendiri tidak melipat dalam kolom fleksibelnya */
+.file-manager-table-container table tbody td:nth-child(1) .file-name-cell-content span,
+.file-manager-table-container table tbody td:nth-child(1) .file-name-cell-content a {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+    max-width: calc(100% - 35px); /* Sesuaikan ini jika ikon Anda lebih besar/kecil */
+    vertical-align: middle;
+}
+
+/* --- Penyesuaian Tombol Aksi dalam Tabel File Manager --- */
+/* Aturan ini sudah ada dan cukup baik, pastikan tidak ada yang menimpa */
+.file-manager-table-container table tbody td .btn-view,
+.file-manager-table-container table tbody td .btn-download,
+.file-manager-table-container table tbody td .btn-edit,
+.file-manager-table-container table tbody td .btn-delete {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 0 4px;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Warna dan Efek Hover untuk Tombol View/Download */
+.file-manager-table-container table tbody td .btn-view,
+.file-manager-table-container table tbody td .btn-download {
+    color: #007bff;
+}
+.file-manager-table-container table tbody td .btn-view:hover,
+.file-manager-table-container table tbody td .btn-download:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+    color: #0056b3;
+}
+
+/* Warna dan Efek Hover untuk Tombol Edit */
+.file-manager-table-container table tbody td .btn-edit {
+    color: #ffc107;
+}
+.file-manager-table-container table tbody td .btn-edit:hover {
+    background-color: rgba(255, 193, 7, 0.1);
+    color: #e0a800;
+}
+
+/* Warna dan Efek Hover untuk Tombol Delete */
+.file-manager-table-container table tbody td .btn-delete {
+    color: #dc3545;
+}
+.file-manager-table-container table tbody td .btn-delete:hover {
+    background-color: rgba(220, 53, 69, 0.1);
+    color: #c82333;
+}
+
+/* Gaya untuk tombol disabled (jika ada) */
+.file-manager-table-container table tbody td .btn-edit.disabled,
+.file-manager-table-container table tbody td .btn-delete.disabled {
+    color: #ccc;
+    cursor: not-allowed;
+    background-color: transparent;
+}
+
+/* Penyesuaian untuk ikon di file manager (jika diperlukan untuk konsistensi) */
+.file-manager-header-controls .create-folder-button i {
+    font-size: 16px;
+}
+
+/* Override untuk tabel di index.php agar tidak terpengaruh oleh perubahan lebar kolom di file_manager.php */
+/* Ini penting untuk memastikan index.php tetap menggunakan lebar kolom aslinya */
+.table-container table thead th:nth-child(1),
+.table-container table tbody td:nth-child(1) {
+    width: 40px; /* Lebar tetap untuk checkbox */
+}
+
+.table-container table thead th:nth-child(2),
+.table-container table tbody td:nth-child(2) {
+    width: 50px; /* Lebar tetap untuk No */
+}
+
+.table-container table thead th:nth-child(3), /* Nama File */
+.table-container table tbody td:nth-child(3) {
+    width: auto; /* Biarkan fleksibel */
+    max-width: 250px; /* Batasi lebar maksimum jika perlu */
+}
+
+.table-container table thead th:nth-child(4), /* Tanggal */
+.table-container table tbody td:nth-child(4) {
+    width: 120px; /* Lebar tetap */
+}
+
+.table-container table thead th:nth-child(5), /* Jenis File */
+.table-container table tbody td:nth-child(5) {
+    width: 100px; /* Lebar tetap */
+}
+
+.table-container table thead th:nth-child(6), /* Lihat */
+.table-container table tbody td:nth-child(6) {
+    width: 80px; /* Lebar tetap */
+}
+
+.table-container table thead th:nth-child(7), /* Aksi */
+.table-container table tbody td:nth-child(7) {
+    width: 150px; /* Lebar tetap */
+}
+
+/* Pastikan tbody di index.php juga menggunakan display: block dan table-layout: fixed */
+.table-container table {
+    table-layout: fixed; /* Tambahkan ini untuk index.php juga */
+}
+.table-container tbody {
+    display: block;
+    max-height: calc(100vh - 300px); /* Sesuaikan jika perlu */
+    overflow-y: auto;
+    overflow-x: hidden;
+    width: 100%;
+}
+.table-container thead tr,
+.table-container tbody tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+/* --- Gaya untuk Pop-up Baru (Create, Rename, Delete Item) --- */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.popup-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.popup-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 450px; /* Ukuran standar untuk pop-up kecil */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+}
+
+.popup-content h2 {
+    margin-top: 0;
+    color: #333;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.popup-content .input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Label di kiri */
+    width: 100%;
+}
+
+.popup-content .input-group label {
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.popup-content .input-group input[type="text"] {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.popup-content .input-group input[type="text"]:focus {
+    border-color: #007bff;
+}
+
+.popup-content p {
+    font-size: 16px;
+    color: #444;
+    line-height: 1.5;
+}
+
+.popup-content p strong {
+    font-weight: bold;
+    color: #000;
+}
+
+.popup-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.popup-actions button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.popup-actions .cancel-button {
+    background-color: #6c757d;
+    color: white;
+}
+
+.popup-actions .cancel-button:hover {
+    background-color: #5a6268;
+}
+
+.popup-actions .confirm-button {
+    background-color: #007bff;
+    color: white;
+}
+
+.popup-actions .confirm-button:hover {
+    background-color: #0056b3;
+}
+
+/* Gaya spesifik untuk tombol hapus di pop-up */
+.popup-actions .delete-confirm-button {
+    background-color: #dc3545;
+}
+
+.popup-actions .delete-confirm-button:hover {
+    background-color: #c82333;
+}
+
+/* Close button untuk pop-up */
+.popup-content .close-popup {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #888;
+    transition: color 0.2s ease;
+    z-index: 10;
+}
+
+.popup-content .close-popup:hover {
+    color: #333;
+}
